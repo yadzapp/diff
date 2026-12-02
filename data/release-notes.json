@@ -1,5 +1,131 @@
 {
   "releases": {
+    "1.30.164393": {
+      "title": "Stable 1.30 Update 4 - Version 1.30.164393 (30 November 2026)",
+      "date": "2026-11-30",
+      "officialUrl": "https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes",
+      "sections": [
+        {
+          "heading": "BADLANDS EXPANSION",
+          "items": []
+        },
+        {
+          "heading": "FIXED",
+          "items": [
+            "Materials could disappear when being transferred from truck to house inventory (DZG-2080)",
+            "Headgear did not protect against the sun unless it was the only piece of clothing worn (DZG-1897)",
+            "Effects of fainting and irritated eyes did not play due to issue with SymptomSyncData.Serialize (DZG-1544)",
+            "Heat stroke did not drain water (DZG-1708)",
+            "Players could hear and transmit to radio gameplay frequency (80MHz)",
+            "It was possible to create unlimited improvised bolts by combining a blade with brick trowel",
+            "Digital code lock could not be used from inside of specific houses",
+            "Incorrect holding animation of Takistani beret",
+            "There were multiple interaction and collision issues with rebuildable structures"
+          ]
+        },
+        {
+          "heading": "ADDED",
+          "items": [
+            "Dogs now have dog-specific behavior with additional animations and audio",
+            "Destroying parts of rebuildable structures is now accompanied with particle effects",
+            "Dust particle effects when firing weapons close to dusty surface"
+          ]
+        },
+        {
+          "heading": "CHANGED",
+          "items": [
+            "Dead lizard item is now the same size in the inventory as a dead rabbit",
+            "Increased speed at which washing face cures irritated eyes"
+          ]
+        },
+        {
+          "heading": "KNOWN ISSUES",
+          "items": [
+            "Explosions can damage parts of rebuildable structures far from the blast",
+            "AI navigation mesh is not functional on rebuildable roofs and ceilings"
+          ]
+        },
+        {
+          "heading": "FROSTLINE EXPANSION",
+          "items": []
+        },
+        {
+          "heading": "FIXED",
+          "items": [
+            "It was possible to open the bunker without activating the generator (DZG-1218)",
+            "Boat dynamic event loot was spawning on the seafloor (DZEXP-105)"
+          ]
+        },
+        {
+          "heading": "GENERAL GAME",
+          "items": []
+        },
+        {
+          "heading": "FIXED",
+          "items": [
+            "Game crashed when Object visibility distance set to medium or above (DZG-1199, DZG-1515, DZG-1894, DZG-1932, DZG-2158, DZG-2305, DZG-2454)",
+            "Reloading animation of break-action weapons was choppy (T197502, T197512, T198553, T198369, T198247)",
+            "Code lock PIN behavior could be exploited in multiple ways (DZG-1683, DZG-1682, DZG-1681, DZG-1678)",
+            "Combination lock slot on doors stayed permanently locked if a lock left the slot without \"Detach\" action (DZG-1405, DZG-1394, DZG-1385)",
+            "Dismantling of basebuilding object could cause a connected object to dismantle as well (DZG-1185, DZG-1580)",
+            "Damage was dealt to motorbike even when it was only partially under water (DZEXP-88, DZEXP-264)",
+            "Water surface actions were difficult to target at some locations (DZEXP-190, DZG-1567)",
+            "Sawing off a colored variant of Mosin made it revert to default visual (DZEXP-239)",
+            "Bolts could be duplicated (DZG-1688)",
+            "Water in waterskin could not be purified (DZG-1471)",
+            "Multiple methods that enabled character to log out standing or stuck (T199489)",
+            "GUIInventoryAttachmentsProps for Motorbike_01_ColorBase had wrong parent in config.cpp (DZEXP-107)",
+            "1.3 ValidateHandEventServer ran ProcessHandEvent on the JUNCTURE_NOT_REQUIRED path even when its own checks have failed (DZG-1539)",
+            "Increased consistency between motorbike speed and player damage received in collision",
+            "Asphalt roads had incorrectly assigned surfaces which could cause incorrect audio and excessive particle generation",
+            "Dynamic server events sometimes did not remove the event loot after removal of actual event",
+            "Jumping over elevated railing made character dash forward when falling",
+            "Player got ejected from motorbike when colliding at low speeds",
+            "Code locks attached to doors could sometimes flip after server restart",
+            "Motorbikes sometimes did not eject character when under water",
+            "Specific poplar tree was not interactable",
+            "It was possible to wash face with boiling water",
+            "Wet clothing action on water was triggered under the interact input instead of the main action input",
+            "Wash face widget was available too far from water source",
+            "Bolts could be crafted infinitely by combining a bayonet with a sharp object",
+            "Christmas lights on Christmas items glowed even when the item was ruined"
+          ]
+        },
+        {
+          "heading": "LAUNCHER",
+          "items": [
+            "\"Yes\" and \"No\" buttons in restart prompt were not localized",
+            "\"Cancel\" button in Direct Connect prompt was not localized"
+          ]
+        },
+        {
+          "heading": "SERVER",
+          "items": [
+            "Fixed: Objects spawned with cfgGameplay.json and SpawnObject helper were invisible (DZG-1231, DZG-1224)"
+          ]
+        },
+        {
+          "heading": "KNOWN ISSUES",
+          "items": [
+            "Grey horizontal line is/are present on screen when ambient occlusion is set to medium or high in settings",
+            "Certain items can be thrown through buildings",
+            "Loaded arrow in crossbow is offset"
+          ]
+        },
+        {
+          "heading": "MODDING",
+          "items": [
+            "Fixed: Animation Editor: Movement Style options weren't functional due to missing \"EntityPosition\" bone in preview models"
+          ]
+        },
+        {
+          "heading": "KNOWN ISSUES - MODDING",
+          "items": [
+            "Workbench requires the command line argument '-filePatching'"
+          ]
+        }
+      ]
+    },
     "1.30.164289": {
       "title": "Stable 1.30 Update 3 - Version 1.30.164289 (3 November 2026)",
       "date": "2026-11-03",
