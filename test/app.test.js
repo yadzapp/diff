@@ -156,9 +156,10 @@ test('every module in site/app/ is reachable from the entry', () => {
   // banner.js is the archive/removed callout builds.js puts above a stale page.
   // button.js / icon-button.js / select.js are the control factories; features
   // build the page-specific instances (changelog filters, rail toggles, …).
+  // text.js decodes script bytes for both the generator and the Mod check.
   const shared = new Set([
     'dom.js', 'overlay.js', 'search-index.js', 'highlight.js', 'tree.js', 'scroll.js',
-    'chip.js', 'tag.js', 'banner.js', 'button.js', 'icon-button.js', 'select.js',
+    'chip.js', 'tag.js', 'banner.js', 'button.js', 'icon-button.js', 'select.js', 'text.js',
   ]);
   const sources = new Map(
     fs.readdirSync(APP_DIR)

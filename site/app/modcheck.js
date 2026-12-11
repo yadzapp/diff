@@ -1,6 +1,8 @@
 /* Check a local mod against the experimental script snapshot.
    The folder is read in the browser and dropped. Nothing is stored or sent. */
 
+import { decodeText } from './text.js';
+
 const SKIP_RET = new Set([
   'private', 'protected', 'static', 'proto', 'native', 'owned', 'external',
   'volatile', 'event', 'sealed', 'reference', 'const', 'modded', 'override',
@@ -475,12 +477,14 @@ function dropFolderName(picked) {
   return roots.size === 1 ? [...roots][0] : '';
 }
 
+const readText = async (file) => decodeText(new Uint8Array(await file.arrayBuffer()));
+
 const VERS = 0x56657273;
 
 function readCString(bytes, o) {
   let i = o;
   while (i < bytes.length && bytes[i] !== 0) i++;
-  return [new TextDecoder().decode(bytes.subarray(o, i)), i + 1];
+  return [decodeText(bytes.subarray(o, i)), i + 1];
 }
 
 /** Header properties, plus uncompressed .c/.cpp. Compressed entries are counted and skipped.
@@ -534,7 +538,7 @@ export function readPbo(buffer) {
       }
       if (!script) continue;
       if (slice.length >= 4 && slice[0] === 0 && slice[1] === 0x72 && slice[2] === 0x61 && slice[3] === 0x50) continue;
-      files.push({ path: e.name.replace(/\\/g, '/'), text: new TextDecoder().decode(slice) });
+      files.push({ path: e.name.replace(/\\/g, '/'), text: decodeText(slice) });
     }
     return { props, files, compressed };
   } catch {
@@ -804,25 +808,25 @@ export function initModCheck() {
         const base = file.name.toLowerCase();
         if (rel.split('/').includes('node_modules')) continue;
         if (base === 'stringtable.csv') {
-          for (const [k, v] of readStringtable(await file.text())) strings.set(k, v);
+          for (const [k, v] of readStringtable(await readText(file))) strings.set(k, v);
           continue;
         }
         if (base === 'meta.cpp') {
-          const meta = readMetaCpp(await file.text());
+          const meta = readMetaCpp(await readText(file));
           if (!card.workshop && meta.workshop) card.workshop = meta.workshop;
           if (!card.name && meta.name) card.name = meta.name;
           continue;
         }
         if (base === 'mod.cpp') {
-          take(readModCpp(await file.text()), { prefer: true });
+          take(readModCpp(await readText(file)), { prefer: true });
           continue;
         }
         if (base === 'config.cpp') {
-          take(readCfgMods(await file.text()));
+          take(readCfgMods(await readText(file)));
           continue;
         }
         if (base === '$pboprefix$') {
-          addPrefix(await file.text());
+          addPrefix(await readText(file));
           continue;
         }
         if (base.endsWith('.pbo')) {
@@ -838,7 +842,7 @@ export function initModCheck() {
           continue;
         }
         if (base.endsWith('.c') || (base.endsWith('.cpp') && base !== 'config.cpp' && base !== 'mod.cpp' && base !== 'meta.cpp')) {
-          scripts.push({ path: rel, text: await file.text() });
+          scripts.push({ path: rel, text: await readText(file) });
         }
       }
       for (const k of ['name', 'author', 'overview', 'tooltip', 'credits', 'actionName']) {

@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  DATA_DIR, EXPERIMENTAL_URL, UPSTREAM_URL, extractSources, modelFile, readJson, versionId, walk, writeJson,
+  DATA_DIR, EXPERIMENTAL_URL, UPSTREAM_URL, extractSources, modelFile, readJson, readSource, versionId, walk, writeJson,
 } from './util.js';
 import { parseFile } from './parser/index.js';
 
@@ -44,7 +44,7 @@ function parseVersion(v) {
   const stats = { files: files.length, classes: 0, methods: 0, members: 0, enums: 0, typedefs: 0, globals: 0, functions: 0, documented: 0 };
 
   for (const rel of files) {
-    const source = fs.readFileSync(path.join(dir, rel), 'utf8');
+    const source = readSource(path.join(dir, rel));
     const { model: fm, diagnostics } = parseFile(source, rel);
     allDiags.push(...diagnostics);
     stats.classes += fm.classes.length;
