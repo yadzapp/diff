@@ -50,14 +50,19 @@ for (const rel of files) {
   }
 }
 
-// Prefer the live versions.json name ("1.30 Experimental") when experimental
-// is ahead of stable; otherwise keep the previous name or a generic label.
+// Prefer the live versions.json build id for the Mod check face (same as the
+// chrome picker). Keep a friendly name for older clients; fall back to the
+// previous snapshot or a generic label when experimental is not listed yet.
 let name = 'Experimental';
+let build = '';
 try {
   const versions = readJson(path.join(DATA_DIR, 'versions.json'));
+  if (versions.experimental?.build) build = versions.experimental.build;
   if (versions.experimental?.version) name = `${versions.experimental.version} Experimental`;
   else if (fs.existsSync(path.join(DATA_DIR, 'experimental.json'))) {
-    name = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'experimental.json'), 'utf8')).name || name;
+    const prev = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'experimental.json'), 'utf8'));
+    name = prev.name || name;
+    if (!build) build = prev.build || '';
   }
 } catch {}
 
@@ -65,6 +70,7 @@ const dest = path.join(DATA_DIR, 'experimental.json');
 const out = {
   repo: EXPERIMENTAL_URL.replace(/\.git$/, ''),
   sha,
+  build,
   name,
   version: headerValue(header, 'version'),
   product: headerValue(header, 'product'),

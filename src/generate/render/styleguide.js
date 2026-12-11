@@ -182,8 +182,8 @@ ${section(
 <table class="list sg-table">
 <thead><tr><th>Specimen</th><th>Classes</th></tr></thead>
 <tbody>
-${row('select', '<label class="select"><span class="select-kicker">To</span><span class="select-face" data-face="1.29 Update 4"><select aria-label="Compare to build"><option>1.29 Update 4</option><option>1.29 Update 3</option></select></span></label>')}
-${row('select-ghost', '<button type="button" class="select-ghost" aria-haspopup="true"><span>1.29 Update 4</span><i class="ic ic-chev"></i></button>')}
+${row('select', '<label class="select"><span class="select-kicker">To</span><span class="select-face" data-face="1.29.163709"><select aria-label="Compare to build"><option>1.29.163709</option><option>1.29.163451</option></select></span></label>')}
+${row('select-ghost', '<button type="button" class="select-ghost" aria-haspopup="true"><span>1.29.163709</span><i class="ic ic-chev"></i></button>')}
 </tbody>
 </table>`
 )}

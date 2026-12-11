@@ -9,12 +9,12 @@ import { layout } from '../html.js';
 export function renderModCheck(ctx) {
   const content = /* html */ `
 <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-  <h1 class="m-0 text-lg leading-[var(--text-2xl--line-height)] text-accent font-semibold">Mod check vs</h1>
+  <h1 class="m-0 text-lg leading-[var(--text-2xl--line-height)] text-accent font-semibold">Mod check vs Latest</h1>
   <label class="select w-64">
     <span class="select-face" data-face="Experimental">
       <select id="modTarget" aria-label="Mod check vs">
         <option value="experimental" selected>Experimental</option>
-        <option value="launched">Latest</option>
+        <option value="launched">Stable</option>
       </select>
     </span>
   </label>
