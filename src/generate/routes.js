@@ -7,9 +7,8 @@
 // second, drifting copy of the site map — a page reachable in one is reachable
 // in the other by construction.
 
-import fs from 'node:fs';
 import path from 'node:path';
-import { CACHE_DIR, versionId } from '../util.js';
+import { CACHE_DIR, readSource, versionId } from '../util.js';
 import { buildSearchIndex } from './search.js';
 import { conditionSlug } from './html.js';
 import {
@@ -246,7 +245,7 @@ export function* pages(site, opts) {
     yield page(
       rel,
       'file',
-      () => renderFile(ctx(rel), f, fileModels.get(f.path), fs.readFileSync(path.join(srcDir, f.path), 'utf8')),
+      () => renderFile(ctx(rel), f, fileModels.get(f.path), readSource(path.join(srcDir, f.path))),
       () => blobs.get(f.path)
     );
     // What the page's identifiers resolve to, fetched rather than inlined so

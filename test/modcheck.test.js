@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseFile } from '../src/parser/index.js';
 import { analyze, actionLinkLabel, normSig, readCfgMods, readModCpp, readPbo, readStringtable, resolveStr, scanSource, sigFromMethod, workshopFromUrl } from '../site/app/modcheck.js';
+import { decodeText } from '../site/app/text.js';
 
 const SOURCE = `
 modded class PlayerBase
@@ -381,4 +382,23 @@ test('a PBO header yields prefix and version, and an uncompressed script', () =>
   assert.equal(pbo.files.length, 1);
   assert.equal(pbo.compressed, 0);
   assert.equal(scanSource(pbo.files[0].text)[0].name, 'PlayerBase');
+});
+
+test('text decodes UTF-8 and falls back to Windows-1252', () => {
+  assert.equal(decodeText(Buffer.from('MangoBrand™ café')), 'MangoBrand™ café');
+  assert.equal(decodeText(Buffer.from([0x4d, 0x61, 0x6e, 0x67, 0x6f, 0x99, 0x20, 0x93, 0x71, 0x94])), 'Mango™ “q”');
+  assert.ok(!decodeText(Buffer.from([0x80, 0x99, 0xe9])).includes('\ufffd'));
+});
+
+test('a Windows-1252 script in a PBO keeps its characters', () => {
+  const cstr = (s) => [...Buffer.from(s), 0];
+  const u32 = (n) => [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >> 24) & 255];
+  const body = Buffer.from([...Buffer.from('// Caf'), 0xe9, 0x99, ...Buffer.from('\nclass A {};')]);
+  const bytes = new Uint8Array([
+    0, ...u32(0x56657273), ...u32(0), ...u32(0), ...u32(0), ...u32(0), 0,
+    ...cstr('a.c'), ...u32(0), ...u32(body.length), ...u32(0), ...u32(0), ...u32(body.length),
+    0, ...u32(0), ...u32(0), ...u32(0), ...u32(0), ...u32(0),
+    ...body,
+  ]);
+  assert.equal(readPbo(bytes).files[0].text, '// Café™\nclass A {};');
 });

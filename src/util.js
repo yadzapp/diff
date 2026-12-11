@@ -1,6 +1,7 @@
 import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { decodeText } from '../site/app/text.js';
 
 export const ROOT = (() => {
   try {
@@ -27,6 +28,11 @@ export function git(args, opts = {}) {
 
 export function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+/** Read a script source; see site/app/text.js for the encoding fallback. */
+export function readSource(file) {
+  return decodeText(fs.readFileSync(file));
 }
 
 export function writeJson(file, value) {

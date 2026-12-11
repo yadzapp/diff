@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  DATA_DIR, EXPERIMENTAL_DIR, EXPERIMENTAL_URL, git, readJson, updateExperimental, walk, writeJson,
+  DATA_DIR, EXPERIMENTAL_DIR, EXPERIMENTAL_URL, git, readJson, readSource, updateExperimental, walk, writeJson,
 } from './util.js';
 import { parseFile } from './parser/index.js';
 import { moduleOf, sigFromMethod } from '../site/app/modcheck.js';
@@ -28,7 +28,7 @@ const c = {};
 let methods = 0;
 
 for (const rel of files) {
-  const { model } = parseFile(fs.readFileSync(path.join(EXPERIMENTAL_DIR, rel), 'utf8'), rel);
+  const { model } = parseFile(readSource(path.join(EXPERIMENTAL_DIR, rel)), rel);
   const layer = moduleOf(rel);
   for (const cls of model.classes) {
     const e = c[cls.name] || (c[cls.name] = {});
