@@ -1,7 +1,8 @@
 // Hand-maintained content for /community/ and /about/: links off the site,
-// plus the official forum thread for each PC stable update. None of it can
-// be derived from the script sources, so it lives here and grows as new
-// builds ship. Maps and known Workshop mods live in site/workshop.json.
+// plus the official dayz.com patch-note page (and ship date) for each PC
+// stable update. None of it can be derived from the script sources, so it
+// lives here and grows as new builds ship. Maps and known Workshop mods live
+// in site/workshop.json.
 
 import path from 'node:path';
 import { ROOT, readJson } from '../util.js';
@@ -37,10 +38,9 @@ export const ANALYTICS_ID = 'G-R8ZT2QC248';
 export const POSTHOG_KEY = 'phc_nQv26gW5YJWEVvLcAWFLsBdgoGRFFUZfCrt948xfRdDP';
 
 export const OFFICIAL_LINKS = [
-  ['DayZ.com', 'https://dayz.com/', 'Official game website and news'],
+  ['DayZ.com', 'https://dayz.com/', 'Official game website, news and patch notes'],
   ...alpha([
     ['Community Wiki', 'https://community.bistudio.com/wiki/Category:DayZ', 'Bohemia Interactive wiki pages for DayZ'],
-    ['DayZ Forums', 'https://forums.dayz.com/', 'Announcements and stable update threads'],
     ['DayZ Tools', 'https://store.steampowered.com/app/830640/DayZ_Tools/', 'Official modding tools on Steam'],
     ['Editing wiki', 'https://community.bistudio.com/wiki/Category:DayZ:_Editing', 'Bohemia Interactive editing and modding wiki hub'],
     ['Enforce Script Syntax', 'https://community.bistudio.com/wiki/DayZ:Enforce_Script_Syntax', 'The language itself: types, operators and keywords'],
@@ -296,57 +296,66 @@ export const VERSION_TITLES = {
   '1.30': 'Badlands DLC',
 };
 
+/** dayz.com Steam patch notes for Update 1.30 (Badlands). All 1.30 hotfixes
+ *  append to this article; older majors lived on the closed forums only. */
+const NOTES_1_30 = 'https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes';
+
 /**
- * Forum thread for each PC stable update, keyed by game build. Dates are only
- * used for builds we don't track (their scripts never reached the Script Diff
- * repository) — otherwise the build's own release date wins.
+ * Official patch-note page and ship date for each PC stable update, keyed by
+ * build. Dates are only used for builds we don't track (their scripts never
+ * reached the Script Diff repository) — otherwise the build's own release
+ * date wins. `url` is dayz.com when Bohemia published notes there; pre-1.30
+ * builds have dates only (forum threads are gone).
  */
-export const FORUM_THREADS = {
-  '1.30.164200': { url: 'https://forums.dayz.com/topic/266388-dayz-update-130/?tab=comments#comment-2504749', date: '2026-10-21' },
-  '1.30.164078': { url: 'https://forums.dayz.com/topic/266388-dayz-update-130/', date: '2026-10-15' },
+export const OFFICIAL_NOTES = {
+  // Only builds whose scripts are (or were) on Script Diff, plus ship dates for
+  // older stables. Do not add dayz.com-only hotfixes (e.g. 1.30 Update 5) here.
+  '1.30.164289': { url: NOTES_1_30, date: '2026-11-03' },
+  '1.30.164200': { url: NOTES_1_30, date: '2026-10-21' },
+  '1.30.164078': { url: NOTES_1_30, date: '2026-10-15' },
 
-  '1.29.163709': { url: 'https://forums.dayz.com/topic/266379-stable-update-129/?tab=comments#comment-2504736', date: '2026-08-12' },
-  '1.29.163451': { url: 'https://forums.dayz.com/topic/266379-stable-update-129/?tab=comments#comment-2504730', date: '2026-07-15' },
-  '1.29.163047': { url: 'https://forums.dayz.com/topic/266379-stable-update-129/?tab=comments#comment-2504722', date: '2026-06-01' },
-  '1.29.162510': { url: 'https://forums.dayz.com/topic/266379-stable-update-129/', date: '2026-04-08' },
+  '1.29.163709': { date: '2026-08-12' },
+  '1.29.163451': { date: '2026-07-15' },
+  '1.29.163047': { date: '2026-06-01' },
+  '1.29.162510': { date: '2026-04-08' },
 
-  '1.28.161464': { url: 'https://forums.dayz.com/topic/266370-stable-update-128/?tab=comments#comment-2504706', date: '2025-12-04' },
-  '1.28.160420': { url: 'https://forums.dayz.com/topic/266370-stable-update-128/?tab=comments#comment-2504688', date: '2025-08-04' },
-  '1.28.160123': { url: 'https://forums.dayz.com/topic/266370-stable-update-128/?tab=comments#comment-2504677', date: '2025-07-01' },
-  '1.28.159992': { url: 'https://forums.dayz.com/topic/266370-stable-update-128/', date: '2025-06-02' },
+  '1.28.161464': { date: '2025-12-04' },
+  '1.28.160420': { date: '2025-08-04' },
+  '1.28.160123': { date: '2025-07-01' },
+  '1.28.159992': { date: '2025-06-02' },
 
-  '1.27.159674': { url: 'https://forums.dayz.com/topic/265911-stable-update-127/?tab=comments#comment-2504018', date: '2025-04-03' },
-  '1.27.159586': { url: 'https://forums.dayz.com/topic/265911-stable-update-127/?tab=comments#comment-2503915', date: '2025-03-18' },
-  '1.27.159420': { url: 'https://forums.dayz.com/topic/265911-stable-update-127/', date: '2025-02-25' },
+  '1.27.159674': { date: '2025-04-03' },
+  '1.27.159586': { date: '2025-03-18' },
+  '1.27.159420': { date: '2025-02-25' },
 
-  '1.26.159040': { url: 'https://forums.dayz.com/topic/264080-stable-update-126/?page=4&tab=comments#comment-2501418', date: '2024-11-19' },
-  '1.26.158950': { url: 'https://forums.dayz.com/topic/264080-stable-update-126/?page=3&tab=comments#comment-2500969', date: '2024-10-31' },
-  '1.26.158898': { url: 'https://forums.dayz.com/topic/264080-stable-update-126/', date: '2024-10-15' },
+  '1.26.159040': { date: '2024-11-19' },
+  '1.26.158950': { date: '2024-10-31' },
+  '1.26.158898': { date: '2024-10-15' },
 
-  '1.25.158593': { url: 'https://forums.dayz.com/topic/259858-stable-update-125/?page=3&tab=comments#comment-2499067', date: '2024-08-19' },
-  '1.25.158396': { url: 'https://forums.dayz.com/topic/259858-stable-update-125/?page=2&tab=comments#comment-2498253', date: '2024-07-03' },
-  '1.25.158344': { url: 'https://forums.dayz.com/topic/259858-stable-update-125/?page=2&tab=comments#comment-2498026', date: '2024-06-19' },
-  '1.25.158199': { url: 'https://forums.dayz.com/topic/259858-stable-update-125/', date: '2024-05-27' },
+  '1.25.158593': { date: '2024-08-19' },
+  '1.25.158396': { date: '2024-07-03' },
+  '1.25.158344': { date: '2024-06-19' },
+  '1.25.158199': { date: '2024-05-27' },
 
-  '1.24.157828': { url: 'https://forums.dayz.com/topic/259072-stable-update-124/?page=3&tab=comments#comment-2493582', date: '2024-04-11' },
-  '1.24.157623': { url: 'https://forums.dayz.com/topic/259072-stable-update-124/?page=3&tab=comments#comment-2493037', date: '2024-03-07' },
-  '1.24.157551': { url: 'https://forums.dayz.com/topic/259072-stable-update-124/?page=2&tab=comments#comment-2492939', date: '2024-02-29' },
-  '1.24.157448': { url: 'https://forums.dayz.com/topic/259072-stable-update-124/', date: '2024-02-20' },
+  '1.24.157828': { date: '2024-04-11' },
+  '1.24.157623': { date: '2024-03-07' },
+  '1.24.157551': { date: '2024-02-29' },
+  '1.24.157448': { date: '2024-02-20' },
 
-  '1.23.157045': { url: 'https://forums.dayz.com/topic/257986-stable-update-123/?page=2&tab=comments#comment-2491015', date: '2023-11-30' },
-  '1.23.156951': { url: 'https://forums.dayz.com/topic/257986-stable-update-123/', date: '2023-11-07' },
+  '1.23.157045': { date: '2023-11-30' },
+  '1.23.156951': { date: '2023-11-07' },
 
-  '1.22.156718': { url: 'https://forums.dayz.com/topic/256662-stable-update-122/?page=3&tab=comments#comment-2489452', date: '2023-09-18' },
-  '1.22.156656': { url: 'https://forums.dayz.com/topic/256662-stable-update-122/?page=2&tab=comments#comment-2489075', date: '2023-09-09' },
-  '1.22.156593': { url: 'https://forums.dayz.com/topic/256662-stable-update-122/', date: '2023-08-29' },
+  '1.22.156718': { date: '2023-09-18' },
+  '1.22.156656': { date: '2023-09-09' },
+  '1.22.156593': { date: '2023-08-29' },
 
-  '1.21.156300': { url: 'https://forums.dayz.com/topic/254893-stable-update-121/?page=3&tab=comments#comment-2486208', date: '2023-06-20' },
-  '1.21.156243': { url: 'https://forums.dayz.com/topic/254893-stable-update-121/?page=2&tab=comments#comment-2485977', date: '2023-06-06' },
-  '1.21.156201': { url: 'https://forums.dayz.com/topic/254893-stable-update-121/', date: '2023-05-23' },
+  '1.21.156300': { date: '2023-06-20' },
+  '1.21.156243': { date: '2023-06-06' },
+  '1.21.156201': { date: '2023-05-23' },
 
-  '1.20.155981': { url: 'https://forums.dayz.com/topic/254301-stable-update-120/?page=6&tab=comments#comment-2484819', date: '2023-03-28' },
-  '1.20.155881': { url: 'https://forums.dayz.com/topic/254301-stable-update-120/?page=5&tab=comments#comment-2484453', date: '2023-03-08' },
-  '1.20.155844': { url: 'https://forums.dayz.com/topic/254301-stable-update-120/?page=4&tab=comments#comment-2484270', date: '2023-03-01' },
-  '1.20.155817': { url: 'https://forums.dayz.com/topic/254301-stable-update-120/?page=3&tab=comments#comment-2484121', date: '2023-02-22' },
-  '1.20.155766': { url: 'https://forums.dayz.com/topic/254301-stable-update-120/', date: '2023-02-14' },
+  '1.20.155981': { date: '2023-03-28' },
+  '1.20.155881': { date: '2023-03-08' },
+  '1.20.155844': { date: '2023-03-01' },
+  '1.20.155817': { date: '2023-02-22' },
+  '1.20.155766': { date: '2023-02-14' },
 };

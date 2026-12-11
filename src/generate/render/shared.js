@@ -6,7 +6,7 @@
 // "Where is the HTML?" section of CONTRIBUTING.md.
 
 import { esc, EXT } from '../html.js';
-import { FORUM_THREADS, RELEASE_NOTES, VERSION_TITLES } from '../content.js';
+import { OFFICIAL_NOTES, RELEASE_NOTES, VERSION_TITLES } from '../content.js';
 
 export function anchorFor(used, name) {
   let a = name.replace(/[^\w]/g, '_');
@@ -240,9 +240,9 @@ export function legacyBuildIds(builds) {
 
 /** Stable rows only, newest-first within each version. The Experimental
  *  channel (its own Script Diff repo) is omitted. Everything else in the
- *  official repo counts as a PC stable — notes and forum threads may catch up
- *  later. Forum-only builds still count, so Update N matches Bohemia even when
- *  that build's scripts never reached the repository. */
+ *  official repo counts as a PC stable — notes and dayz.com links may catch
+ *  up later. Date-only known stables still count, so Update N matches Bohemia
+ *  even when that build's scripts never reached the repository. */
 function releaseGroups(versions) {
   const groups = new Map();
   const rowsFor = (version) => {
@@ -255,11 +255,11 @@ function releaseGroups(versions) {
     rowsFor(v.version).set(v.build, { build: v.build, rev: v.rev, date: v.date });
   }
 
-  for (const [build, thread] of Object.entries(FORUM_THREADS)) {
+  for (const [build, known] of Object.entries(OFFICIAL_NOTES)) {
     const version = build.split('.').slice(0, 2).join('.');
     const rows = rowsFor(version);
-    const row = rows.get(build) || { build, date: thread.date };
-    row.url = thread.url;
+    const row = rows.get(build) || { build, date: known.date };
+    if (known.url) row.url = known.url;
     rows.set(build, row);
   }
 
@@ -270,7 +270,7 @@ function releaseGroups(versions) {
       || [...rows.values()].find((candidate) => candidate.date === note.date && !candidate.note)
       || { build, date: note.date };
     row.note = note;
-    row.url ||= note.forumUrl;
+    row.url ||= note.officialUrl;
     rows.set(row.build, row);
   }
 
@@ -303,8 +303,8 @@ export function stableUpdateNames(versions) {
 
 /**
  * Official PC stable releases, grouped by game version. The Experimental
- * channel is left out, so it doesn't shift Update N. Forum threads for builds
- * whose scripts never reached the repository still show up.
+ * channel is left out, so it doesn't shift Update N. Known stables whose
+ * scripts never reached the repository still show up.
  *
  * `highlight` marks the build this page was generated for.
  * /release-notes/ does not: those bytes have to stay identical
@@ -341,11 +341,8 @@ export function renderReleases(ctx, { highlight = true, absolute = false } = {})
           else if (r.docs) label = `<span class="min-w-0 justify-self-start font-semibold" title="${esc(r.build)}">${esc(name)}</span>`;
           else label = `<span class="rbuild min-w-0 justify-self-start font-semibold text-fg2 cursor-help" title="Scripts for this build are not in the Script Diff repository (${esc(r.build)})">${esc(name)}</span>`;
           const metadata = `Build ${r.build}${r.rev ? ` · Scripts Rev. ${r.rev}` : ''}`;
-          const forum = r.url
-            ? `<a class="release-link inline-flex items-center gap-1.5 whitespace-nowrap font-normal" href="${r.url}" ${EXT}><span>Official forum</span><i class="ic ic-ext size-3.5" aria-hidden="true"></i></a>`
-            : '';
-          const forumSource = r.url
-            ? `<a href="${r.url}" ${EXT}>Official forum</a>`
+          const official = r.url
+            ? `<a class="release-link inline-flex items-center gap-1.5 whitespace-nowrap font-normal" href="${r.url}" ${EXT}><span>Official release notes</span><i class="ic ic-ext size-3.5" aria-hidden="true"></i></a>`
             : '';
           const head = (extra = '') => `<span class="release-summary-copy grid flex-1 min-w-0 gap-1">
 <span class="release-primary min-w-0 text-base text-fg font-semibold">${label}</span>
@@ -371,10 +368,10 @@ export function renderReleases(ctx, { highlight = true, absolute = false } = {})
               sectionGap = true;
               return `<section class="${section.items.length ? 'release-change' : 'release-area'}${gap}">${heading}${items}</section>`;
             }).join('');
+            const officialHref = r.url || note.officialUrl;
             const sources = [
-              note.officialUrl && `<a href="${note.officialUrl}" ${EXT}>Official release notes</a>`,
+              officialHref && `<a href="${officialHref}" ${EXT}>Official release notes</a>`,
               note.wikiUrl && `<a href="${note.wikiUrl}" ${EXT}>DayZ Wiki</a>`,
-              forumSource,
             ].filter(Boolean);
             return `<li class="release-item border-t border-line"><details class="release-note min-w-0"${r.build === versions.find((v) => !v.channel)?.build ? ' open' : ''}>
 <summary class="flex list-none cursor-pointer items-center gap-1.5 px-4 py-4 font-semibold text-fg">
@@ -386,7 +383,7 @@ ${sections}
 </div>
 </details></li>`;
           }
-          return `<li class="border-t border-line"><div class="release-plain flex items-center gap-1.5 px-4 py-4 font-semibold text-fg">${head(forum)}</div></li>`;
+          return `<li class="border-t border-line"><div class="release-plain flex items-center gap-1.5 px-4 py-4 font-semibold text-fg">${head(official)}</div></li>`;
         })
         .join('\n');
       return /* html */ `<details class="my-2 rounded-xl border border-line"${version === openAt ? ' open' : ''}>

@@ -6,11 +6,11 @@
 //
 // Latest-only, like the API: there is one feed for the site, not one per
 // build. Every byte is derived from the build list and the hand-maintained
-// release threads — no generation timestamp — so rendering it twice gives the
-// same feed, which is what `generate:verify` expects of every page.
+// official notes table — no generation timestamp — so rendering it twice
+// gives the same feed, which is what `generate:verify` expects of every page.
 
 import { esc } from './html.js';
-import { SITE_URL, FORUM_THREADS, VERSION_TITLES } from './content.js';
+import { SITE_URL, OFFICIAL_NOTES, RELEASE_NOTES, VERSION_TITLES } from './content.js';
 import { stableUpdateNames, fmtDate } from './render/shared.js';
 
 /** A date-only stamp as the full form Atom requires of one. */
@@ -31,7 +31,7 @@ export function renderFeed(versions) {
     const changelog = prev
       ? `${SITE_URL}/changelog/?from=${prev.build}&to=${v.build}`
       : `${SITE_URL}/changelog/`;
-    const thread = FORUM_THREADS[v.build]?.url;
+    const notes = RELEASE_NOTES[v.build]?.officialUrl || OFFICIAL_NOTES[v.build]?.url;
     const titled = VERSION_TITLES[v.version] ? ` — ${VERSION_TITLES[v.version]}` : '';
 
     const name = names.get(v.build);
@@ -40,7 +40,7 @@ export function renderFeed(versions) {
       `released ${fmtDate(v.date)}, are documented.</p><ul>` +
       `<li><a href="${changelog}">What changed in the script API</a></li>` +
       `<li><a href="${url}">Browse this build's documentation</a></li>` +
-      (thread ? `<li><a href="${thread}">Official release notes</a></li>` : '') +
+      (notes ? `<li><a href="${notes}">Official release notes</a></li>` : '') +
       `</ul>`;
 
     return `<entry>

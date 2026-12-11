@@ -41,7 +41,7 @@ const PAGES = [
   ['About', 'about/', 'Agents, the stack, how to collaborate, and community notes'],
   ['Credits', 'credits/', 'The DayZ credits roll, across every documented build'],
   ['Changelog', 'changelog/', 'What changed in the script API between two game builds'],
-  ['Release notes', 'release-notes/', 'Every documented PC stable build, with its script revision and forum thread'],
+  ['Release notes', 'release-notes/', 'Every documented PC stable build, with its script revision and official notes'],
   ['Deprecated', 'deprecated/', 'Declarations marked Obsolete or @deprecated, with their replacements'],
   ['Classes', 'classes/', 'Inheritance tree of every Enforce Script class'],
   ['Hierarchy', 'classes/', 'What extends what, from engine types down through every scripted subclass'],

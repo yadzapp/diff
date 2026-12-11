@@ -3,6 +3,7 @@
     "1.30.164393": {
       "title": "Stable 1.30 Update 4 - Version 1.30.164393 (30 November 2026)",
       "date": "2026-11-30",
+      "officialUrl": "https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.30",
       "wikiRevision": 105951,
       "sections": [
@@ -130,6 +131,7 @@
     "1.30.164289": {
       "title": "Stable 1.30 Update 3 - Version 1.30.164289 (3 November 2026)",
       "date": "2026-11-03",
+      "officialUrl": "https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.30",
       "wikiRevision": 105951,
       "sections": [
@@ -248,7 +250,6 @@
     "1.30.164200": {
       "title": "Stable 1.30 Update 2 - Version 1.30.164200 (21 October 2026)",
       "date": "2026-10-21",
-      "forumUrl": "https://forums.dayz.com/topic/266388-dayz-update-130/?do=findComment&comment=2504749",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.30",
       "wikiRevision": 105951,
       "sections": [
@@ -337,7 +338,6 @@
     "1.30.164078": {
       "title": "Stable 1.30 Update 1 - Version 1.30.164078 (15 October 2026)",
       "date": "2026-10-15",
-      "forumUrl": "https://forums.dayz.com/topic/266388-dayz-update-130/?do=findComment&comment=2504744",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.30",
       "wikiRevision": 105951,
       "sections": [
@@ -633,7 +633,6 @@
     "1.29.163709": {
       "title": "Stable 1.29 Road to Badlands Update 2 - Version 1.29.163709 (12 August 2026)",
       "date": "2026-08-12",
-      "forumUrl": "https://forums.dayz.com/topic/266379-stable-update-129/?do=findComment&comment=2504736",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.29",
       "wikiRevision": 105954,
       "sections": [
@@ -671,7 +670,6 @@
     "1.29.163451": {
       "title": "Stable 1.29 Road to Badlands Update 1 - Version 1.29.163451 (15 July 2026)",
       "date": "2026-07-15",
-      "forumUrl": "https://forums.dayz.com/topic/266379-stable-update-129/?do=findComment&comment=2504730",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.29",
       "wikiRevision": 105954,
       "sections": [
@@ -760,7 +758,6 @@
     "1.29.163047": {
       "title": "Stable 1.29 Update 2 - Version 1.29.163047 (1 June 2026)",
       "date": "2026-06-01",
-      "forumUrl": "https://forums.dayz.com/topic/266379-stable-update-129/?do=findComment&comment=2504722",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.29",
       "wikiRevision": 105954,
       "sections": [
@@ -800,7 +797,6 @@
     "1.29.162510": {
       "title": "Stable 1.29 Update 1 - Version 1.29.162510 (8 April 2026)",
       "date": "2026-04-08",
-      "forumUrl": "https://forums.dayz.com/topic/266379-stable-update-129/?tab=comments#comment-2504715",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.29",
       "wikiRevision": 105954,
       "sections": [
@@ -1021,7 +1017,6 @@
     "1.28.161464": {
       "title": "Stable 1.28 Update 5 - Version 1.28.161464 (4 December 2025)",
       "date": "2025-12-04",
-      "forumUrl": "https://forums.dayz.com/topic/266370-stable-update-128/?do=findComment&comment=2504706",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.28",
       "wikiRevision": 104923,
       "sections": [
@@ -1047,7 +1042,6 @@
     "1.28.160402": {
       "title": "Stable 1.28 Update 3 - Version 1.28.160402 (4 August 2025)",
       "date": "2025-08-04",
-      "forumUrl": "https://forums.dayz.com/topic/266370-stable-update-128/?do=findComment&comment=2504688",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.28",
       "wikiRevision": 104923,
       "sections": [
@@ -1122,7 +1116,6 @@
     "1.28.160232": {
       "title": "Stable 1.28 Update 3 - Version 1.28.160232 (22 July 2025)",
       "date": "2025-07-22",
-      "forumUrl": "https://forums.dayz.com/topic/266370-stable-update-128/?do=findComment&comment=2504682",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.28",
       "wikiRevision": 104923,
       "sections": [
@@ -1195,7 +1188,6 @@
     "1.28.160123": {
       "title": "Stable 1.28 Update 2 - Version 1.28.160123 (1 July 2025)",
       "date": "2025-07-01",
-      "forumUrl": "https://forums.dayz.com/topic/266370-stable-update-128/?do=findComment&comment=2504677",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.28",
       "wikiRevision": 104923,
       "sections": [
@@ -1225,7 +1217,6 @@
     "1.28.159992": {
       "title": "Stable 1.28 Update 1 - Version 1.28.159992 (3 June 2025)",
       "date": "2025-06-03",
-      "forumUrl": "https://forums.dayz.com/topic/266370-stable-update-128/?do=findComment&comment=2504667",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.28",
       "wikiRevision": 104923,
       "sections": [
@@ -1505,7 +1496,6 @@
     "1.27.159674": {
       "title": "Stable 1.27 Update 3 - Version 1.27.159674 (3 April 2025)",
       "date": "2025-04-03",
-      "forumUrl": "https://forums.dayz.com/topic/265911-stable-update-127/?do=findComment&comment=2504018",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.27",
       "wikiRevision": 104932,
       "sections": [
@@ -1544,7 +1534,6 @@
     "1.27.159586": {
       "title": "Stable 1.27 Update 2 - Version 1.27.159586 (18 March 2025)",
       "date": "2025-03-18",
-      "forumUrl": "https://forums.dayz.com/topic/265911-stable-update-127/?do=findComment&comment=2503915",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.27",
       "wikiRevision": 104932,
       "sections": [
@@ -1569,7 +1558,6 @@
     "1.27.159420": {
       "title": "Stable 1.27 Update 1 - Version 1.27.159420 (25 February 2025)",
       "date": "2025-02-25",
-      "forumUrl": "https://forums.dayz.com/topic/265911-stable-update-127/?do=findComment&comment=2503724",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.27",
       "wikiRevision": 104932,
       "sections": [
@@ -1976,7 +1964,6 @@
     "1.26.159040": {
       "title": "Stable 1.26 Update 3 - Version 1.26.159040 (19 November 2024)",
       "date": "2024-11-19",
-      "forumUrl": "https://forums.dayz.com/topic/264080-stable-update-126/",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.26",
       "wikiRevision": 105417,
       "sections": [
@@ -2073,7 +2060,6 @@
     "1.26.158950": {
       "title": "Stable 1.26 Update 2 - Version 1.26.158950 (31 October 2024)",
       "date": "2024-10-31",
-      "forumUrl": "https://forums.dayz.com/topic/264080-stable-update-126/",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.26",
       "wikiRevision": 105417,
       "sections": [
@@ -2118,7 +2104,6 @@
     "1.26.158898": {
       "title": "Stable 1.26 Update 1 - Version 1.26.158898 (15 October 2024)",
       "date": "2024-10-15",
-      "forumUrl": "https://forums.dayz.com/topic/264080-stable-update-126/",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.26",
       "wikiRevision": 105417,
       "sections": [
@@ -2347,7 +2332,6 @@
     "1.25.158593": {
       "title": "Stable 1.25 Update 4 - Version 1.25.158593 (19 August 2024)",
       "date": "2024-08-19",
-      "forumUrl": "https://forums.dayz.com/topic/259858-stable-update-125/?page=3",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.25",
       "wikiRevision": 105409,
       "sections": [
@@ -2363,7 +2347,6 @@
     "1.25.158396": {
       "title": "Stable 1.25 Update 3 - Version 1.25.158396 (3 July 2024)",
       "date": "2024-07-03",
-      "forumUrl": "https://forums.dayz.com/topic/259858-stable-update-125/",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.25",
       "wikiRevision": 105409,
       "sections": [
@@ -2391,7 +2374,6 @@
     "1.25.158344": {
       "title": "Stable 1.25 Update 2 - Version 1.25.158344 (19 June 2024)",
       "date": "2024-06-19",
-      "forumUrl": "https://forums.dayz.com/topic/259858-stable-update-125/",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.25",
       "wikiRevision": 105409,
       "sections": [
@@ -2412,7 +2394,6 @@
     "1.25.158199": {
       "title": "Stable 1.25 Update 1 - Version 1.25.158199 (27 May 2024)",
       "date": "2024-05-27",
-      "forumUrl": "https://forums.dayz.com/topic/259858-stable-update-125/",
       "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.25",
       "wikiRevision": 105409,
       "sections": [

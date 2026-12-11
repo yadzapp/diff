@@ -5,10 +5,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderFeed } from '../src/generate/feed.js';
-import { SITE_URL, FORUM_THREADS } from '../src/generate/content.js';
+import { SITE_URL, OFFICIAL_NOTES } from '../src/generate/content.js';
 
-// Real builds, so the forum-thread lookup exercises the real table.
+// Real builds, so the official-notes lookup exercises the real table.
 const versions = [
+  { version: '1.30', build: '1.30.164200', date: '2026-10-21' },
   { version: '1.29', build: '1.29.163709', date: '2026-08-12' },
   { version: '1.29', build: '1.29.162510', date: '2026-04-08' },
   { version: '1.28', build: '1.28.161464', date: '2025-12-04' },
@@ -21,6 +22,7 @@ test('an Atom feed with one entry per build, newest first', () => {
   const ids = [...feed.matchAll(/<id>([^<]+)<\/id>/g)].map((m) => m[1]);
   assert.deepEqual(ids, [
     `${SITE_URL}/feed.xml`,
+    `${SITE_URL}/v/1.30.164200/`,
     `${SITE_URL}/v/1.29.163709/`,
     `${SITE_URL}/v/1.29.162510/`,
     `${SITE_URL}/v/1.28.161464/`,
@@ -28,15 +30,16 @@ test('an Atom feed with one entry per build, newest first', () => {
 });
 
 test('the feed is stamped with the newest build date, not the render date', () => {
-  assert.match(feed, /<updated>2026-08-12T00:00:00Z<\/updated>/);
+  assert.match(feed, /<updated>2026-10-21T00:00:00Z<\/updated>/);
   assert.equal(renderFeed(versions), feed);
 });
 
 test('an entry links its docs, its diff, and its release notes', () => {
   const entry = feed.slice(feed.indexOf('<entry>'), feed.indexOf('</entry>'));
-  assert.match(entry, /<title>DayZ 1.29 Road to Badlands Update 2 \(1.29.163709\)<\/title>/);
-  assert.ok(entry.includes(esc(`${SITE_URL}/changelog/?from=1.29.162510&to=1.29.163709`)), 'no diff link');
-  assert.ok(entry.includes(esc(FORUM_THREADS['1.29.163709'].url)), 'no release notes link');
+  assert.match(entry, /<title>DayZ 1\.30 Update 2 \(1\.30\.164200\)<\/title>/);
+  assert.ok(entry.includes(esc(`${SITE_URL}/changelog/?from=1.29.163709&to=1.30.164200`)), 'no diff link');
+  assert.ok(entry.includes(esc(OFFICIAL_NOTES['1.30.164200'].url)), 'no release notes link');
+  assert.doesNotMatch(entry, /forums\.dayz\.com/);
 });
 
 test('the oldest build has nothing to diff against and says so gently', () => {
