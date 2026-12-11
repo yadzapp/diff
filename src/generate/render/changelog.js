@@ -68,7 +68,7 @@ ${renderReleases(ctx, { highlight: false, absolute: true })}
   return layout({
     ...ctx,
     title: 'Release notes',
-    description: 'Every DayZ PC stable build documented here, with its script revision and official forum thread.',
+    description: 'Every DayZ PC stable build documented here, with its script revision and official release notes.',
     content,
   });
 }

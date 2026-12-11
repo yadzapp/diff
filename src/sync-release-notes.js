@@ -38,6 +38,18 @@ function text(html) {
     .trim();
 }
 
+/** Prefer Steam/PC dayz.com patch-note articles; skip console and dead forum links. */
+function officialUrlFromCite(html) {
+  const urls = [...html.matchAll(/href="(https:\/\/dayz\.com\/article\/[^"]+)"/gi)]
+    .map((match) => match[1].replaceAll('&amp;', '&').replace(/\/dayz-pc-patch-notes\/?$/i, '/dayz-steam-patch-notes'));
+  const rank = (url) => {
+    if (/\/dayz-steam-patch-notes\/?$/i.test(url)) return 0;
+    if (/patch-notes/i.test(url) && !/xbox|playstation/i.test(url)) return 1;
+    return 9;
+  };
+  return urls.filter((url) => rank(url) < 9).sort((a, b) => rank(a) - rank(b))[0];
+}
+
 /** Turn the wiki's PC <details> blocks into safe, presentation-free data. */
 export function parseReleaseNotes(html, version, revision) {
   html = html.replaceAll('&#95;', '_');
@@ -46,8 +58,8 @@ export function parseReleaseNotes(html, version, revision) {
 
   const references = new Map();
   for (const match of html.matchAll(/<li\b[^>]*\bid="cite_note-([^"]+)"[^>]*>([\s\S]*?)<\/li>/gi)) {
-    const forumUrl = match[2].match(/href="(https:\/\/forums\.dayz\.com\/[^"]+)"/i)?.[1]?.replaceAll('&amp;', '&');
-    if (forumUrl) references.set(match[1], forumUrl);
+    const officialUrl = officialUrlFromCite(match[2]);
+    if (officialUrl) references.set(match[1], officialUrl);
   }
 
   const releases = {};
@@ -63,7 +75,7 @@ export function parseReleaseNotes(html, version, revision) {
       ? `${dateMatch[3]}-${MONTHS.get(dateMatch[2])}-${dateMatch[1].padStart(2, '0')}`
       : undefined;
     const referenceIds = [...summaryMatch[1].matchAll(/href="#cite_note-([^"]+)"/g)].map((ref) => ref[1]);
-    const forumUrl = referenceIds.map((id) => references.get(id)).find(Boolean);
+    const officialUrl = referenceIds.map((id) => references.get(id)).find(Boolean);
 
     const sections = [];
     const body = block.slice((summaryMatch.index || 0) + summaryMatch[0].length);
@@ -82,7 +94,7 @@ export function parseReleaseNotes(html, version, revision) {
     releases[build] = {
       title: title.replace(/\s*\[\d+(?:\.\d+)?\]\s*$/, ''),
       ...(date && { date }),
-      ...(forumUrl && { forumUrl }),
+      ...(officialUrl && { officialUrl }),
       wikiUrl: `${WIKI}Update_${version}`,
       wikiRevision: revision,
       sections,

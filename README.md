@@ -127,8 +127,9 @@ The pipeline is `src/fetch.js` → `src/parse-all.js` → `src/generate/` (or
 the writer and the dev server read. Page reuse, source links and the
 Enforce Script parser are documented in the files that implement them.
 
-When a new PC stable ships, add its forum thread (if it has one) in
-`src/generate/content.js`. Builds without a thread still appear.
+When a new PC stable ships, add its dayz.com patch-note URL (and ship date)
+in `src/generate/content.js` under `OFFICIAL_NOTES`. Builds without a URL
+still appear; the wiki sync fills `officialUrl` when the wiki cites dayz.com.
 
 ## Contributing
 
@@ -172,7 +173,8 @@ site can spell paths the way the game does.)
 Release-note transcriptions in `data/release-notes.json` come from
 [DayZ Wiki](https://dayz.wiki.gg/wiki/Changelog) under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/);
-official DayZ forum links are retained alongside them.
+official [dayz.com](https://dayz.com/) patch-note links are retained alongside
+them when the wiki cites them.
 
 This is not official documentation and is not affiliated with DayZ or Bohemia
 Interactive. DAYZ®, ENFUSION®, and BOHEMIA INTERACTIVE® are registered

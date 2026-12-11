@@ -45,6 +45,8 @@ jobs:
         with:
           node-version: 22
 
+      # Always: wiki notes + dayz.com officialUrl cites, independent of Script Diff.
+      # Forum threads are closed; sync keeps official dayz.com article links only.
       - name: Sync DayZ Wiki release notes
         id: wiki
         continue-on-error: true
