@@ -760,9 +760,17 @@ export function initModCheck() {
   const indexes = { experimental: loadIndex('experimental'), launched: loadIndex('launched') };
   const targetSel = document.getElementById('modTarget');
   const targetFace = targetSel?.closest('.select-face');
-  const faceOf = (index, fallback) => index?.name || (index?.version && String(index.version)) || fallback;
+  // Channel + build id — same build ids as the chrome picker, with Experimental /
+  // Stable so the two targets stay distinct.
+  const faceOf = (prefix, index) => {
+    const id = index?.build || index?.name;
+    return id ? `${prefix} ${id}` : prefix;
+  };
   Promise.all([indexes.experimental, indexes.launched]).then(([exp, launched]) => {
-    const names = { experimental: faceOf(exp, 'Experimental'), launched: faceOf(launched, 'Latest') };
+    const names = {
+      experimental: faceOf('Experimental', exp),
+      launched: faceOf('Stable', launched),
+    };
     for (const opt of targetSel?.options || []) if (names[opt.value]) opt.textContent = names[opt.value];
     if (targetFace && targetSel) targetFace.dataset.face = targetSel.selectedOptions[0]?.textContent || names.experimental;
   });
