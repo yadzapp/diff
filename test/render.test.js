@@ -400,6 +400,13 @@ test('the release notes page is the same in every build', () => {
   assert.match(html, /1\.30\.164200/, 'newest stables are listed');
   assert.doesNotMatch(html, /1\.30\.164014/, 'experimental channel builds are not listed');
   assert.match(html, /Build 1\.29\.163709 · Scripts Rev\. 125372/, 'script revisions remain secondary metadata');
+  assert.match(html, />1\.30 Update 5<\/span>/, 'dayz.com-only hotfixes still appear by Bohemia\'s Update number');
+  assert.match(
+    html,
+    /Build 1\.30\.164446 · No GitHub code for this release/,
+    'note-only builds mark the missing Script Diff push',
+  );
+  assert.doesNotMatch(html, /Scripts Rev\.[^<]*No GitHub code/, 'script builds do not claim missing code');
   assert.ok(!html.includes(`<strong title="${BUILD_A.build}">`), 'the current build is not marked');
   assert.match(html, /<summary class="nav-item flex items-center shrink-0 rounded-xl text-fg2 text-sm transition-colors duration-150 h-8 px-2 here">Changelog<\/summary>/, 'it hangs off Changelog');
 });

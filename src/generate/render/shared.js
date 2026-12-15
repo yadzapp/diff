@@ -340,7 +340,12 @@ export function renderReleases(ctx, { highlight = true, absolute = false } = {})
           if (highlight && r.build === site.build) label = `<strong class="min-w-0 justify-self-start font-semibold" title="${esc(r.build)}">${esc(name)}</strong>`;
           else if (r.docs) label = `<span class="min-w-0 justify-self-start font-semibold" title="${esc(r.build)}">${esc(name)}</span>`;
           else label = `<span class="rbuild min-w-0 justify-self-start font-semibold text-fg2 cursor-help" title="Scripts for this build are not in the Script Diff repository (${esc(r.build)})">${esc(name)}</span>`;
-          const metadata = `Build ${r.build}${r.rev ? ` · Scripts Rev. ${r.rev}` : ''}`;
+          // Note-only hotfixes (scripts never reached GitHub) keep the Update
+          // name and say so in the meta line — e.g. "Build 1.30.164446 · No
+          // GitHub code for this release".
+          const metadata = r.docs
+            ? `Build ${r.build}${r.rev ? ` · Scripts Rev. ${r.rev}` : ''}`
+            : `Build ${r.build} · No GitHub code for this release`;
           const official = r.url
             ? `<a class="release-link inline-flex items-center gap-1.5 whitespace-nowrap font-normal" href="${r.url}" ${EXT}><span>Official release notes</span><i class="ic ic-ext size-3.5" aria-hidden="true"></i></a>`
             : '';
