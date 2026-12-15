@@ -1,5 +1,72 @@
 {
   "releases": {
+    "1.30.164484": {
+      "title": "Stable 1.30 Update 6 - Version 1.30.164484 (15 December 2026)",
+      "date": "2026-12-15",
+      "officialUrl": "https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes",
+      "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.30",
+      "wikiRevision": 105951,
+      "sections": [
+        {
+          "heading": "GENERAL GAME",
+          "items": []
+        },
+        {
+          "heading": "FIXED",
+          "items": [
+            "A security vulnerability"
+          ]
+        },
+        {
+          "heading": "KNOWN ISSUES",
+          "items": [
+            "Grey horizontal line is/are present on screen when ambient occlusion is set to medium or high in settings",
+            "Certain items can be thrown through buildings",
+            "Loaded arrow in crossbow is offset"
+          ]
+        },
+        {
+          "heading": "KNOWN ISSUES - MODDING",
+          "items": [
+            "Workbench requires the command line argument '-filePatching'"
+          ]
+        }
+      ]
+    },
+    "1.30.164446": {
+      "title": "Stable 1.30 Update 5 - Version 1.30.164446 (9 December 2026)",
+      "date": "2026-12-09",
+      "officialUrl": "https://dayz.com/article/game-update/dayz-badlands-out-now/dayz-steam-patch-notes",
+      "wikiUrl": "https://dayz.wiki.gg/wiki/Update_1.30",
+      "wikiRevision": 105951,
+      "sections": [
+        {
+          "heading": "GENERAL GAME",
+          "items": []
+        },
+        {
+          "heading": "FIXED",
+          "items": [
+            "A security vulnerability",
+            "Military convoy dynamic events were spawning civilian instead of military loot"
+          ]
+        },
+        {
+          "heading": "KNOWN ISSUES",
+          "items": [
+            "Grey horizontal line is/are present on screen when ambient occlusion is set to medium or high in settings",
+            "Certain items can be thrown through buildings",
+            "Loaded arrow in crossbow is offset"
+          ]
+        },
+        {
+          "heading": "KNOWN ISSUES - MODDING",
+          "items": [
+            "Workbench requires the command line argument '-filePatching'"
+          ]
+        }
+      ]
+    },
     "1.30.164393": {
       "title": "Stable 1.30 Update 4 - Version 1.30.164393 (30 November 2026)",
       "date": "2026-11-30",

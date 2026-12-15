@@ -309,7 +309,9 @@ const NOTES_1_30 = 'https://dayz.com/article/game-update/dayz-badlands-out-now/d
  */
 export const OFFICIAL_NOTES = {
   // Only builds whose scripts are (or were) on Script Diff, plus ship dates for
-  // older stables. Do not add dayz.com-only hotfixes (e.g. 1.30 Update 5) here.
+  // older stables. dayz.com-only hotfixes (e.g. 1.30 Update 5) live in
+  // data/release-notes.json instead — they show on /release-notes/ with
+  // "No GitHub code for this release" and must not invent a scripts build here.
   '1.30.164289': { url: NOTES_1_30, date: '2026-11-03' },
   '1.30.164200': { url: NOTES_1_30, date: '2026-10-21' },
   '1.30.164078': { url: NOTES_1_30, date: '2026-10-15' },
